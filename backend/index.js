@@ -20,7 +20,7 @@ const testAttemptHistoryRoutes  = require("./routes/testAttemptHistoryRoutes.js"
 const { startAllAISchedulers } = require("./services/aiScheduler");
 const { errorHandler, notFoundHandler } = require("./middleware/errorHandler");
 
-const PORT = process.env.PORT || 5001;
+const PORT = process.env.PORT || 8080;
 
 app.use(express.json({ limit: "10mb" }));
 
@@ -108,7 +108,7 @@ app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // ── Health / root route (before DB — Render needs this to pass health checks) ─
 app.get("/", (req, res) => {
-    res.json({ status: "ok", message: "School Management API is running" });
+    res.send("EdCheck Backend is running!");
 });
 
 // ── MongoDB connection ────────────────────────────────────────────────────────
@@ -144,3 +144,5 @@ server.on("error", (err) => {
         process.exit(1);
     }
 });
+
+module.exports = app;
